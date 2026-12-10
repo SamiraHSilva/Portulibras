@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+		<meta name="referrer" content="origin" />
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+        <link rel="stylesheet" type="text/css" href="css/index.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+        <title>PORTULIBRAS</title>
+    </head>
+    <body onload="setTimeout(mostraLoad(), 3000)";>
+		<!---->
+		<!--referente ao banco https://portulibras-123.firebaseio.com/
+		chave da api AIzaSyB0SFnMyoy4W8cBu_y7_VA3NrE-i46EHGo
+		
+		-->
+
+		<!-- The core Firebase JS SDK is always required and must be listed first -->
+
+
+
+<!-- Add Firebase products that you want to use -->
+
+
+<!-- TODO: Add SDKs for Firebase products that you want to use
+     https://firebase.google.com/docs/web/setup#available-libraries -->
+
+
+
+	<div>		<!--Meus áudios lindos =) -->
+		  <audio src="img/correto.mp3" id="corretoaudio"></audio>
+		  <audio src="img/errado.mp3" id="erradoaudio"></audio>
+		  <audio src="img/palmas.mp3" id="palmasaudio"></audio>
+		  <audio src="img/quepena.mp3" id="quepenaaudio"></audio>
+
+					<div id="loading" class="pg ativa" style="background-color: #a9a1e8">
+						<div id="mexi">
+						<img src="img/logo.png" id="imgload">
+						<div class="lds-ellipsis" style="margin-left: 170px;"><div></div><div></div><div></div><div></div></div>
+						</div>
+					</div> 
+					<!--Tela de Login-->
+						<div id="telalogin" class="pg" style="background-image: url(img/fundo-jogos19.jpg)";>
+							<br><br><br><br><br>
+							<div id="telinha" style="background-color: white;" class="telinha">
+							<div id="lala" style="text-align: center;">
+							<h3 id="message">Login</h3><br>
+							<label>Email:</label><br>
+							<input type="text" id="email" name="email"><br><br>
+							<label>Senha:</label><br>
+							<input type="password" id="senha" name="senha"><br><br>
+							<button type="submit" id="login">Logar</button><br><br><br>
+							<div class='clicado' style="color: rgb(235, 65, 35);" proxTela='#telacad'> Ainda não tenho cadastro</div><br><br>
+						</div>
+							</div>
+						</div>
+
+						<!--Tela de Cadastro-->
+						<div id="telacad" class="pg" style="background-image: url(img/fundo-jogos18.jpg); background-size: cover;">
+							<br><br><br><br><br>
+							<div id="telinha" style="background-color: white;" class="telinha">
+							<div id="lala" style="text-align: center;">
+							<h3 id="message">Cadastre-se</h3><br>
+							<label>Crie um nome de usuário:</label><br>
+							<input type="text" id="nomecad" name="nome"><br><br>
+							<label>Email:</label><br>
+							<input type="text" id="emailcad" name="email"><br><br>
+							<label>Crie uma Senha:</label><br>
+							<input type="password" id="senhacad" name="senha"><br><br>
+							<button type="submit" id="cad">Cadastrar</button><br><br><br>
+							<div class='clicado' style="color: rgb(87, 101, 177);" proxTela='#telalogin'>Voltar para o Login</div><br><br>							
+						</div>
+							</div>
+						</div>
+
+
+						
+					<!--Menu inicial-->	
+            
+					<div id="menu" class="pg " style="background-image: url(img/fundos1.jpg);">
+						<div style="text-align: center;" class="">								
+							<br><img src="img/Portulibras.png" class="w3-round-large" alt="Norway" style="width:50%">						  	
+							<br><br>
+							<div style="background-color: #F0FFF0; border-radius: 12px; margin-right:5px; margin-left: 5px;">
+								<h2 id="importante"></h2>
+							</div><br>
+							<div class="clicado desafio oculto" proxTela="#jogo" id="desafio"><img src="img/desafio.png"><label style="background-color: aliceblue">Desafio</label></div>
+							<div> <div class="clicado alinha5px arredondaDiv" id="alfa" proxTela="#opalfabeto" style="align-items: center;"><img src="img/abc.png"><label style="background-color: rgb(160, 160, 231);">Alfabeto</label></div>
+							<div class="clicado alinha5px arredondaDiv bloqueado" id="cores" proxTela="#opcores" style="align-items: center;"><img src="img/cores.png"><img src="img/trava.png" id="travacor"><label style="background-color: rgb(160, 160, 231)">Cores</label></div></div>
+						   <div> <div class="clicado alinha5px arredondaDiv bloqueado" id="familia" proxTela="#opfamilia" style="align-items: center;"><img src="img/familia.png"><img src="img/trava.png" id="travafami"><label style="background-color: rgb(160, 160, 231)">Família</label></div>
+						   <div class="clicado alinha5px arredondaDiv bloqueado" id="animais" proxTela="#opanimais" style="align-items: center;"><img src="img/animais.png"><img src="img/trava.png" id="travaanimais"><label style="background-color: rgb(160, 160, 231);">Animais</label></div></div>
+							<div><div class="clicado alinha5px arredondaDiv bloqueado" id="comida" proxTela="#opcomida" style="align-items: center;"><img src="img/comida.png"><img src="img/trava.png" id="travacomida"><label style="background-color: rgb(160, 160, 231)">Comidas</label></div>
+							<div class="clicado alinha5px arredondaDiv bloqueado" id="saudacoes" proxTela="#opsaudacoes" style="align-items: center;"><img src="img/saudacoes.png"><img src="img/trava.png" id="travasaud"><label style="background-color: rgb(160, 160, 231)">Cumprimentos</label></div></div>
+							<div id="lele">
+							<div id="vranking" class="clicado" onclick="listausers()" proxTela="#ranking"><img src="img/ranking.png"></div>
+							<div id="minhapont" class="clicado" onclick="listausers()" proxTela="#pontuacao"><img src="img/alvo.png"></div>
+							<div id="info" class="clicado" proxTela="#sobre"><img src="img/info.png"></div>
+							<div id="logout" class="clicado"><img src="img/logout.png"></div>
+							</div>
+						</div>
+					</div>
+			<!-- Tela Opções Alfabeto-->
+			<div id="opalfabeto" class="pg" style="text-align: center; background-image:url('img/fundo-jogos7.jpg'); background-size: cover;">
+			<div class="a" style="background-color: blueviolet">
+				Alfabeto
+			</div><br>
+			
+			<div class="eu clicado" style="border-color: darkorchid;" proxTela="#videoalfabeto">
+				<h2 id="label">Aulas</h2> 
+			<img src="img/aulas.png"></div><br><br>
+			
+			<div class="eu clicado" style="border-color: darkorchid;" proxTela="#atG">
+				<h2 id="label">Atividades</h2> 
+			<img src="img/atividades.png"></div>
+			<div class="clicado" proxTela="#menu" id="volta"><img src="img/voltar.png"></div>
+			</div>
+
+			<!-- Tela Opções Animais-->
+			<div id="opanimais" class="pg" style="text-align: center; background-image:url('img/fundo-jogos4.jpg'); background-size: cover;">
+				<div class="a" style="background-color: darkolivegreen;">
+					Animais
+				</div><br>
+				
+				<div class="eu clicado" style="border-color: rgb(10, 95, 28);" proxTela="#videoanimal">
+					<h2 id="label">Aulas</h2> 
+				<img src="img/aulas.png"></div><br><br>
+				
+				<div class="eu clicado" style="border-color: rgb(10, 95, 28);" proxTela="#anim1">
+					<h2 id="label">Atividades</h2> 
+				<img src="img/atividades.png"></div>
+				<div class="clicado" proxTela="#menu" id="volta"><img src="img/voltar.png"></div>
+				</div>
+
+			<!-- Tela Opções Cores-->
+			<div id="opcores" class="pg" style="text-align: center; background-image:url('img/fundo-jogos12.jpg'); background-size: cover;">
+				<div class="a" style="background-color: darkslateblue; color: white">
+					 Cores 
+				</div><br>
+				
+				<div class="eu clicado" style="border-color: midnightblue;" proxTela="#videocores">
+					<h2 id="label">Aulas</h2> 
+				<img src="img/aulas.png"></div><br><br>
+				
+				<div class="eu clicado" style="border-color: midnightblue;" proxTela="#azul">
+					<h2 id="label">Atividades</h2> 
+				<img src="img/atividades.png"></div>
+				<div class="clicado " proxTela="#menu" id="volta"><img src="img/voltar.png"></div>
+				</div>
+				
+				<!-- Tela Opções Família-->
+			<div id="opfamilia" class="pg" style="text-align: center; background-image:url('img/fundo-jogos2.jpg'); background-size: cover;">
+				<div class="a" style="background-color: deeppink;">
+					Família
+				</div><br>
+				
+				<div class="eu clicado" style="border-color: orchid;" proxTela="#videofamilia">
+					<h2 id="label">Aulas</h2> 
+				<img src="img/aulas.png"></div><br><br>
+				
+				<div class="eu clicado" style="border-color: orchid;" proxTela="#fami1">
+					<h2 id="label">Atividades</h2> 
+				<img src="img/atividades.png"></div>
+				<div class="clicado" proxTela="#menu" id="volta"><img src="img/voltar.png"></div>
+				</div>
+
+				<!-- Tela Opções Comida-->
+			<div id="opcomida" class="pg" style="text-align: center; background-image:url('img/fundo-jogos13.jpg'); background-size: cover;">
+				<div class="b" style="background-color: deepskyblue;">
+					Bebidas e Comidas
+				</div><br>
+				
+				<div class="eu clicado" style="border-color: dodgerblue;" proxTela="#videocomida">
+					<h2 id="label">Aulas</h2> 
+				<img src="img/aulas.png"></div><br><br>
+				
+				<div class="eu clicado" style="border-color: dodgerblue;" proxTela="#com1">
+					<h2 id="label">Atividades</h2> 
+				<img src="img/atividades.png"></div>
+				<div class="clicado" proxTela="#menu" id="volta"><img src="img/voltar.png"></div>
+				</div>
+
+				<!-- Tela Opções Saudações-->
+			<div id="opsaudacoes" class="pg" style="text-align: center; background-image: url(img/fundo-jogos11.png);">
+				<div class="a" style="background-color: gold;">
+					Cumprimentos
+				</div><br>
+				
+				<div class="eu clicado" style="border-color: rgb(255, 217, 0);" proxTela="#videosaudacoes">
+					<h2 id="label">Aulas</h2> 
+				<img src="img/aulas.png"></div><br><br>
+				
+				<div class="eu clicado" style="border-color: rgb(255, 217, 0)" proxTela="#saud1">
+					<h2 id="label">Atividades</h2> 
+				<img src="img/atividades.png"></div>
+				<div class="clicado" proxTela="#menu" id="volta"><img src="img/voltar.png"></div>
+				</div>
+				
+            <!--Tela Atividades Alfabeto-->
+			<div id="atG" class="pg">
+				<div id="sair" class=" clicado" proxTela="#opalfabeto"><img src="img/sair.png"></div><br>
+				<label><h2>Qual imagem representa a letra G?</h2></label><br>
+				<div id="geral">
+				<button class="reduzimgg g" onclick="verificaletG(this.name), incorreto()" name="b"><img width="50%" style="vertical-align: middle;" src="img/b.png"></button>
+				<button class="reduzimgg  g" onclick="verificaletG(this.name), exato()" name="g"><img width="50%" style="vertical-align: middle;" src="img/g.png"></button>
+				<button class="reduzimgg  g" onclick="verificaletG(this.name), incorreto()" name="a"><img width="50%" style="vertical-align: middle;" src="img/k.png"></button>
+				<button class="reduzimgg  g" onclick="verificaletG(this.name), incorreto()" name="i"><img width="50%" style="vertical-align: middle;" src="img/i.png"></button>
+				</div><br><br>								
+			</div>
+
+			<div id="atA" class="pg">
+				<div id="sair" class=" clicado" proxTela="#opalfabeto"><img src="img/sair.png"></div><br>
+				<label><h2>Qual imagem representa a letra A?</h2></label><br>
+				<div id="geral">
+				<button class="reduzimga a " onclick="verificaletA(this.name), incorreto()" name="c"><img width="50%" style="vertical-align: middle;" src="img/c.png"></button>
+				<button class="reduzimga a " onclick="verificaletA(this.name), incorreto()" name="e"><img width="50%" style="vertical-align: middle;" src="img/e.png"></button>
+				<button class="reduzimga a " onclick="verificaletA(this.name), incorreto()" name="j"><img width="50%" style="vertical-align: middle;" src="img/j.png"></button>
+				<button class="reduzimga a " onclick="verificaletA(this.name), exato()" name="a"><img width="50%" style="vertical-align: middle;" src="img/a.png"></button>
+				</div><br><br>
+				</div>
+
+			<div id="atL" class="pg">
+				<div id="sair" class=" clicado" proxTela="#opalfabeto"><img src="img/sair.png"></div><br>
+				<label><h2>Qual imagem representa a letra L?</h2></label><br>
+				<div id="geral">
+				<button class="reduzimgl l " onclick="verificaletL(this.name), incorreto()" name="g"><img width="50%" style="vertical-align: middle;" src="img/g.png"></button>
+				<button class="reduzimgl l " onclick="verificaletL(this.name), incorreto()" name="j"><img width="50%" style="vertical-align: middle;" src="img/j.png"></button>
+				<button class="reduzimgl l " onclick="verificaletL(this.name), exato()" name="l"><img width="50%" style="vertical-align: middle;" src="img/l.png"></button>
+				<button class="reduzimgl l " onclick="verificaletL(this.name), incorreto()" name="m"><img width="50%" style="vertical-align: middle;" src="img/m.png"></button>
+				</div><br><br>
+				</div>
+
+			<div id="parabens" class="pg">
+				<div class="a" style="background-color: rgb(0, 191, 255);">Sucesso!!!</div><br><br>
+				<h2>Parabéns! Você completou a atividade!</h2>
+				<div id="parabensimg">
+					<div id="h3"></div><br><br><br><br><br><img id="imgparabens" src="img/boa.png"></div>
+				<div id="x" class="clicado" proxTela="#menu"><img src="img/x.png"></div>
+			</div>
+
+			<div id="ops" class="pg">
+				<div class="a" style="background-color: rgb(212, 25, 72);"> Que pena!</div><br><br>
+				<h3>Infelizmente você não conseguiu completar a atividade!</h3>
+				<div id="quepenaimg"><br><br><br><br><br><img id="imgparabens" src="img/mau.png"></div>
+				<div id="x" class="clicado" proxTela="#menu"><img src="img/x.png"></div>
+			</div>
+
+			<div id="completo" class="pg">
+				<div class="a" style="background-color: rgb(0, 68, 255);">Sucesso!!!</div><br><br>
+				<h2>Desafio Finalizado!</h2>
+				<div id="parabensimg">
+					<div id="h31"></div><br><br><br><br><br><img id="imgparabens" src="img/completo.png"></div>
+				<div id="x" class="clicado" proxTela="#menu"><img src="img/x.png"></div>
+			</div>
+
+
+		<!--Tela Atividades Cores-->
+		<div id="azul" class="pg">
+			<div id="sair" class="clicado" proxTela="#opcores"><img src="img/sair.png"></div><br>
+			<label><h2>Qual cor está sendo representada abaixo?</h2></label><br>
+			<embed src="img/azul.mp4" autostart="true" height="310" width="410"/>
+			<button id="amarelo" class="azul" style="background-color: gold;" onclick="azul(this.name), incorreto()" name="amarelo"> </button>
+			<button id="azul" class="azul" style="background-color: dodgerblue;" onclick="azul(this.name), exato()" name="azul"> </button>
+			<button id="vermelho" class="azul" style="background-color: red;" onclick="azul(this.name), incorreto()" name="vermelho"> </button>
+			<button id="verde" class="azul" style="background-color: green;" onclick="azul(this.name), incorreto()" name="verde"> </button><br>
+			</div>
+
+		<div id="sequencia" class=" pg">
+			<div id="sair" class=" clicado" proxTela="#opcores"><img src="img/sair.png"></div><br>
+			<label><h2>Indique a sequência de cores</h2></label>
+			<embed src="img/sequencia .mp4" autostart="true" height="310" width="400"/>
+			<input type="radio" id="radio" class="s" name="sequencia" onchange="sequencia(this.value), incorreto()" value="errado"><label id="r">VERDE, AMARELO, AZUL</label><br>
+			<input type="radio" id="radio" class="s" name="sequencia" onchange="sequencia(this.value), exato()" value="correto"><label id="r">PRETO, ROSA, LARANJA</label><br>
+			<input type="radio" id="radio" class="s" name="sequencia" onchange="sequencia(this.value), incorreto()" value="errado"><label id="r">VERMELHO, AMARELO, AZUL</label><br>
+			</div>
+
+			<div id="sequencia2" class=" pg">
+				<div id="sair" class=" clicado" proxTela="#opcores"><img src="img/sair.png"></div><br>
+				<label><h2>Indique a sequência de cores</h2></label>
+				<embed src="img/sequencia2.mp4" autostart="true" height="310" width="400"/>
+				<input type="radio" id="radio" class="s2" name="sequencia2" onchange="sequencia2(this.value), exato()" value="correto"><label id="r">BRANCO, ROXO, VERMELHO</label><br>
+				<input type="radio" id="radio" class="s2" name="sequencia2" onchange="sequencia2(this.value), incorreto()" value="errado"><label id="r">CINZA, BEGE, VERDE</label><br>
+				<input type="radio" id="radio" class="s2" name="sequencia2" onchange="sequencia2(this.value), incorreto()" value="errado"><label id="r">ROSA, LARANJA, MARROM</label><br>
+				</div>
+
+	<!--Tela Atividades Família-->
+	<div id="fami1" class="pg">		
+			<div id="sair" class=" clicado" proxTela="#opfamilia"><img src="img/sair.png"></div><br>
+			<label><h2>Qual é o membro da família?</h2></label>
+			<embed src="img/mae.mp4" autostart="true" height="310" width="400"/>
+			<div id="geralf">
+				<button class="reduzimgf f1 " style="outline: none;" onclick="familia1(this.name), incorreto()" name="pai"><label style="position: absolute;">PAI</label><img width="100%" style="vertical-align: middle;" src="img/pai.jpg"></button>
+				<button class="reduzimgf f1" style="outline: none;" onclick="familia1(this.name), incorreto()" name="avó"><label style="position: absolute;">AVÓ</label><img width="100%" style="vertical-align: middle;" src="img/avó.jpg"></button>
+				<button class="reduzimgf f1 " style="outline: none;" onclick="familia1(this.name), incorreto()" name="avô"><label style="position: absolute;">AVÔ</label><img width="100%" style="vertical-align: middle;" src="img/avô.jpg"></button>
+				<button class="reduzimgf f1 " style="outline: none;" onclick="familia1(this.name), exato()" name="mãe"><label style="position: absolute;">MÃE</label><img width="100%" style="vertical-align: middle;" src="img/mae.png"></button>
+				</div><br><br>
+		</div>
+
+		<div id="fami2" class="pg">		
+			<div id="sair" class=" clicado" proxTela="#opfamilia"><img src="img/sair.png"></div><br>
+			<label><h2>Qual é o membro da família?</h2></label>
+			<embed src="img/irma.mp4" autostart="true" height="310" width="400"/>
+			<div id="geralf">
+				<button class="reduzimgf f2 " style="outline: none;" onclick="familia2(this.name), exato()" name="irmã"><label style="position: absolute;">IRMÃ</label><img width="100%" style="vertical-align: middle;" src="img/irma.png"></button>
+				<button class="reduzimgf f2" style="outline: none;" onclick="familia2(this.name), incorreto()" name="pai"><label style="position: absolute;">PAI</label><img width="100%" style="vertical-align: middle;" src="img/pai.jpg"></button>
+				<button class="reduzimgf f2 "style="outline: none;" onclick="familia2(this.name), incorreto()" name="irmão"><label style="position: absolute;">IRMÃO</label><img width="90%" style="vertical-align: middle;" src="img/irmao.jpg"></button>
+				<button class="reduzimgf f2 " style="outline: none;" onclick="familia2(this.name), incorreto()" name="avó"><label style="position: absolute;">AVÓ</label><img width="100%" style="vertical-align: middle;" src="img/avó.jpg"></button>
+				</div><br><br>
+		</div>
+
+		<div id="fami3" class="pg">		
+			<div id="sair" class=" clicado" proxTela="#opfamilia"><img src="img/sair.png"></div><br>
+			<label><h2>Qual é o membro da família?</h2></label>
+			<embed src="img/pai.mp4" autostart="true" height="310" width="400"/>
+			<div id="geralf">
+				<button class="reduzimgf f3 " style="outline: none;" onclick="familia3(this.name), incorreto()" name="avô"><label style="position: absolute;">AVÔ</label><img width="100%" style="vertical-align: middle;" src="img/avô.jpg"></button>
+				<button class="reduzimgf f3" style="outline: none;" onclick="familia3(this.name), incorreto()" name="irmão"><label style="position: absolute;">IRMÃO</label><img width="90%" style="vertical-align: middle;" src="img/irmao.jpg"></button>
+				<button class="reduzimgf f3 " style="outline: none;" onclick="familia3(this.name), exato()" name="pai"><label style="position: absolute;">PAI</label><img width="100%" style="vertical-align: middle;" src="img/pai.jpg"></button>
+				<button class="reduzimgf f3 " style="outline: none;" onclick="familia3(this.name), incorreto()" name="mãe"><label style="position: absolute;">MÃE</label><img width="100%" style="vertical-align: middle;" src="img/mae.png"></button>
+				</div><br><br>
+		</div>
+
+		<!--Tela Atividades Comidas-->
+		<div id="com1" class="pg">
+			<div id="sair" class=" clicado" proxTela="#opcomida"><img src="img/sair.png"></div><br>
+			<label><h2>Qual é a sobremesa?</h2></label>
+			<embed src="img/bolo.mp4" autostart="true" height="310" width="400"/>
+			<div id="geralf">
+				<button class="reduzimgc c1 " style="outline: none;" onclick="comida1(this.name), incorreto()" name="torta"><label style="position: absolute;">TORTA</label><img width="100%" style="vertical-align: middle;" src="img/torta.png"></button>
+				<button class="reduzimgc c1" style="outline: none;" onclick="comida1(this.name), exato()" name="bolo"><label style="position: absolute;">BOLO</label><img width="100%" style="vertical-align: middle;" src="img/bolo.png"></button>
+				<button class="reduzimgc c1 " style="outline: none;" onclick="comida1(this.name), incorreto()" name="gelatina"><label style="position: absolute;">GELATINA</label><img width="100%" style="vertical-align: middle;" src="img/gelatina.png"></button>
+				<button class="reduzimgc c1 " style="outline: none;" onclick="comida1(this.name), incorreto()" name="pudim"><label style="position: absolute;">PUDIM</label><img width="100%" style="vertical-align: middle;" src="img/pudim.png"></button>
+				</div><br><br>
+		</div>
+		<div id="com2" class="pg">
+			<div id="sair" class=" clicado" proxTela="#opcomida"><img src="img/sair.png"></div><br>
+			<label><h2>Qual é a comida?</h2></label>
+			<embed src="img/lasanha.mp4" autostart="true" height="310" width="400"/>
+			<div id="geralf">
+				<button class="reduzimgc c2 " style="outline: none;" onclick="comida2(this.name), incorreto()" name="macarronada"><label style="position: absolute; background-color: azure;">MACARRONADA</label><img width="90%" style="vertical-align: middle;" src="img/macarronada.png"></button>
+				<button class="reduzimgc c2" style="outline: none;" onclick="comida2(this.name), incorreto()" name="cachorro-quente"><label style="position: absolute;background-color: azure;">HOTDOG</label><img width="90%" style="vertical-align: middle;" src="img/hotdog.png"></button>
+				<button class="reduzimgc c2 " style="outline: none;" onclick="comida2(this.name), incorreto()" name="pizza"><label style="position: absolute;background-color: azure;">PIZZA</label><img width="90%" style="vertical-align: middle;" src="img/pizza.png"></button>
+				<button class="reduzimgc c2 " style="outline: none;" onclick="comida2(this.name), exato()" name="lasanha"><label style="position: absolute;background-color: azure;">LASANHA</label><img width="100%" style="vertical-align: middle;" src="img/lasanha.png"></button>
+				</div><br><br>
+		</div>
+		<div id="com3" class="pg">
+			<div id="sair" class=" clicado" proxTela="#opcomida"><img src="img/sair.png"></div><br>
+			<label><h2>Qual é a bebida?</h2></label>
+			<embed src="img/agua.mp4" autostart="true" height="310" width="400"/>
+			<div id="geralf">
+				<button class="reduzimgc c3 " style="outline: none;" onclick="comida3(this.name), incorreto()" name="refri"><label style="position: absolute; background-color: azure;">REFRIGERANTE</label><img width="100%" style="vertical-align: middle;" src="img/refri.png"></button>
+				<button class="reduzimgc c3" style="outline: none;" onclick="comida3(this.name), exato()" name="água"><label style="position: absolute; background-color: azure;">ÁGUA</label><img width="90%" style="vertical-align: middle;" src="img/agua.png"></button>
+				<button class="reduzimgc c3 " style="outline: none;" onclick="comida3(this.name), incorreto()" name="suco"><label style="position: absolute; background-color: azure;">SUCO</label><img width="100%" style="vertical-align: middle;" src="img/suco.png"></button>
+				<button class="reduzimgc c3 " style="outline: none;" onclick="comida3(this.name), incorreto()" name="café"><label style="position: absolute; background-color: azure;">CAFÉ</label><img width="100%" style="vertical-align: middle;" src="img/cafe.png"></button>
+				</div><br><br>
+		</div>
+
+<!--Melhorar a tela de login, tentar atualizar as divs, etc-->
+	<!--Tela Atividades Saudações-->
+	<div id="saud1" class="pg">
+		<div id="sair" class=" clicado" proxTela="#opsaudacoes"><img src="img/sair.png"></div><br>
+			<label><h2>Indique qual o cumprimento abaixo</h2></label>
+			<embed src="img/boatarde.mp4" autostart="true" height="310" width="400"/>
+			<div id="geralf">
+			<input type="radio" id="radio" class="sa1" onchange="s1(this.value), incorreto()" value="errado"><label id="r">BOM DIA!</label><br>
+			<input type="radio" id="radio" class="sa1" onchange="s1(this.value), exato()" value="correto"><label id="r">BOA TARDE!</label><br>
+			<input type="radio" id="radio" class="sa1" onchange="s1(this.value), incorreto()" value="errado"><label id="r">BOA NOITE!</label><br>
+				</div><br><br>
+		</div>
+
+		<div id="saud2" class="pg">
+			<div id="sair" class=" clicado" proxTela="#opsaudacoes"><img src="img/sair.png"></div><br>
+				<label><h2>Indique qual o cumprimento abaixo</h2></label>
+				<embed src="img/oi.mp4" autostart="true" height="310" width="400"/>
+				<div id="geralf">
+					<input type="radio" id="radio" class="sa2" onchange="s2(this.value), incorreto()" value="errado"><label id="r">BOA NOITE!</label><br>
+					<input type="radio" id="radio" class="sa2" onchange="s2(this.value), exato()" value="correto"><label id="r">OI!</label><br>
+					<input type="radio" id="radio" class="sa2" onchange="s2(this.value), incorreto()" value="errado"><label id="r">TUDO BEM?</label><br>
+					</div><br><br>
+			</div>
+
+			<div id="saud3" class="pg">
+				<div id="sair" class=" clicado" proxTela="#opsaudacoes"><img src="img/sair.png"></div><br>
+					<label><h2>Indique qual o cumprimento abaixo</h2></label>
+					<embed src="img/tchau.mp4" autostart="true" height="310" width="400"/>
+					<div id="geralf">						
+					<input type="radio" id="radio" class="sa3" onchange="s3(this.value), incorreto()" value="errado" ><label id="r">OLÁ!</label><br>
+					<input type="radio" id="radio" class="sa3" onchange="s3(this.value), incorreto()" value="errado" ><label id="r">MEU NOME É...</label><br>
+					<input type="radio" id="radio" class="sa3" onchange="s3(this.value), exato()" value="correto" ><label id="r">TCHAU</label><br></div><br><br>
+				</div>
+
+				<!--Tela Atividades Animais-->
+				<div id="anim1" class="pg">		
+					<div id="sair" class=" clicado" proxTela="#opanimais"><img src="img/sair.png"></div><br>
+					<label><h2>Qual é o animal?</h2></label>
+					<embed src="img/gato.mp4" autostart="true" height="310" width="400"/>
+					<div id="geralf">
+						<button class="reduzimgf a1 " style="outline: none;" onclick="a1(this.name), incorreto()" name="cachorro"><label style="position: absolute; background-color: azure;">CACHORRO</label><img width="100%" style="vertical-align: middle;" src="img/cachorro.png"></button>
+						<button class="reduzimgf a1" style="outline: none;" onclick="a1(this.name), incorreto()" name="leão"><label style="position: absolute; background-color: azure;">LEÃO</label><img width="100%" style="vertical-align: middle;" src="img/leao.png"></button>
+						<button class="reduzimgf a1 "style="outline: none;" onclick="a1(this.name), exato()" name="gato"><label style="position: absolute; background-color: azure;">GATO</label><img width="100%" style="vertical-align: middle;" src="img/gato.png"></button>
+						<button class="reduzimgf a1 " style="outline: none;" onclick="a1(this.name), incorreto()" name="formiga"><label style="position: absolute; background-color: azure;">FORMIGA</label><img width="100%" style="vertical-align: middle;" src="img/formiga.png"></button>
+						</div><br><br>
+				</div>
+
+				<div id="anim2" class="pg">		
+					<div id="sair" class=" clicado" proxTela="#opanimais"><img src="img/sair.png"></div><br>
+					<label><h2>Qual é o animal?</h2></label>
+					<embed src="img/aranha.mp4" autostart="true" height="310" width="400"/>
+					<div id="geralf">
+						<button class="reduzimgf a2 " style="outline: none;" onclick="a2(this.name), incorreto()" name="coala"><label style="position: absolute; background-color: azure;">COALA</label><img width="100%" style="vertical-align: middle;" src="img/koala.png"></button>
+						<button class="reduzimgf a2" style="outline: none;" onclick="a2(this.name), exato()" name="aranha"><label style="position: absolute; background-color: azure;">ARANHA</label><img width="100%" style="vertical-align: middle;" src="img/aranha.png"></button>
+						<button class="reduzimgf a2 "style="outline: none;" onclick="a2(this.name), incorreto()" name="lagarta"><label style="position: absolute; background-color: azure;">LAGARTA</label><img width="100%" style="vertical-align: middle;" src="img/lagarta.png"></button>
+						<button class="reduzimgf a2 " style="outline: none;" onclick="a2(this.name), incorreto()" name="borboleta"><label style="position: absolute; background-color: azure;">BORBOLETA</label><img width="100%" style="vertical-align: middle;" src="img/borboleta.png"></button>
+						</div><br><br>
+				</div>
+
+				<div id="anim3" class="pg">		
+					<div id="sair" class=" clicado" proxTela="#opanimais"><img src="img/sair.png"></div><br>
+					<label><h2>Qual é o animal?</h2></label>
+					<embed src="img/cachorro.mp4" autostart="true" height="310" width="400"/>
+					<div id="geralf">
+						<button class="reduzimgf a3 " style="outline: none;" onclick="a3(this.name), incorreto()" name="abelha"><label style="position: absolute; background-color: azure;">ABELHA</label><img width="100%" style="vertical-align: middle;" src="img/abelha.png"></button>
+						<button class="reduzimgf a3" style="outline: none;" onclick="a3(this.name), incorreto()" name="camaleão"><label style="position: absolute; background-color: azure;">CAMALEÃO</label><img width="100%" style="vertical-align: middle;" src="img/camaleao.png"></button>
+						<button class="reduzimgf a3 "style="outline: none;" onclick="a3(this.name), incorreto()" name="caracol"><label style="position: absolute; background-color: azure;">CARACOL</label><img width="90%" style="vertical-align: middle;" src="img/caracol.png"></button>
+						<button class="reduzimgf a3 " style="outline: none;" onclick="a3(this.name), exato()" name="cachorro"><label style="position: absolute; background-color: azure;">CACHORRO</label><img width="100%" style="vertical-align: middle;" src="img/cachorro.png"></button>
+						</div><br><br>
+				</div>
+
+		<!--Tela Vídeo Alfabeto-->
+		<div id="videoalfabeto"  class="pg">
+		<div class="a" style="background-color: aquamarine;">Letras e Números</div><br>
+		<iframe width="430" height="315" id="video" src="https://www.youtube.com/embed/0CjU7Mz8rSU" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br><br>
+		<iframe width="430" height="315" id="video" src="https://www.youtube.com/embed/ePtLF3tmQUU" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+			<div class="clicado video" id="tarefa" proxTela="#atG"><img src="img/tarefa.png"></div>
+			<div class="clicado " id="voltar" proxTela="#opalfabeto"><img src="img/voltar.png"></div>
+			</div>
+
+			<!--Tela Vídeo Animal-->
+		<div id="videoanimal"  class="pg ">
+			<div class="a" style="background-color: mediumorchid;">Animais</div><br>
+			<iframe width="430" height="315" id="video" src="https://www.youtube.com/embed/j9IQoEIJ04A" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br><br>
+			<div class="clicado video" id="tarefa" proxTela="#anim1"><img src="img/tarefa.png"></div>
+				<div class="clicado " id="voltar" proxTela="#opanimais"><img src="img/voltar.png"></div>
+				</div>
+
+			<!--Tela Vídeo Cores-->
+		<div id="videocores"  class="pg">
+			<div class="a" style="background-color: midnightblue; color: white;">Cores</div><br>
+			<iframe width="430" height="315" id="video" src="https://www.youtube.com/embed/gqoho8k2bwg" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br><br>
+			<div class="clicado video" id="tarefa" proxTela="#azul"><img src="img/tarefa.png"></div>
+				<div class="clicado " id="voltar" proxTela="#opcores"><img src="img/voltar.png"></div>
+				</div>
+			<!--Tela Vídeo Família-->
+		<div id="videofamilia"  class="pg">
+			<div class="a" style="background-color: mediumseagreen;">Família</div><br>
+			<iframe width="430" height="315" id="video" src="https://www.youtube.com/embed/JzDXRkIGQt4" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br><br>
+			<div class="clicado video" id="tarefa" proxTela="#fami1"><img src="img/tarefa.png"></div>
+				<div class="clicado " id="voltar" proxTela="#opfamilia"><img src="img/voltar.png"></div>
+				</div>
+			<!--Tela Vídeo Comidas-->
+		<div id="videocomida"  class="pg">
+			<div class="b" style="background-color: mediumpurple;">Bebidas e Comidas</div><br>
+			<iframe width="430" height="315" id="video" src="https://www.youtube.com/embed/ToSVAjP-Lo0" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br><br>
+			<iframe width="430" height="315" id="video" src="https://www.youtube.com/embed/kgE0AStJJOg" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br>
+			<div class="clicado video" id="tarefa" proxTela="#com1"><img src="img/tarefa.png"></div>
+				<div class="clicado " id="voltar" proxTela="#opcomida"><img src="img/voltar.png"></div>
+				</div>
+		<!--Tela Vídeo Saudações-->
+		<div id="videosaudacoes"  class="pg">
+			<div class="a" style="background-color: coral;">Cumprimentos</div><br>
+			<iframe width="430" height="315" id="video" src="https://www.youtube.com/embed/0dqiG_o-y_4" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><br><br>
+			<div class="clicado video" id="tarefa" proxTela="#saud1"><img src="img/tarefa.png"></div>
+				<div class="clicado " id="voltar" proxTela="#opsaudacoes"><img src="img/voltar.png"></div>
+				</div>
+
+		<!--Tela Pontuação-->
+		<div id="pontuacao" class="pg" style="text-align: center; background-image:url('img/fundo-jogos11.png');">
+		<div id="m" >Minha Pontuação<br></div><br>
+		<h3 style="text-align: center; background-color: aliceblue;">Pontuação por tema: </h3><br>
+		<div id="palfa" class="pont"></div><br>
+		<div id="pcor" class="pont"></div><br>	
+		<div id="panim" class="pont"></div><br>	
+		<div id="psaud" class="pont"></div><br>	
+		<div id="pfami" class="pont"></div><br>	
+		<div id="pcomi" class="pont"></div><br>	
+		<div id="pfinal" class="tot"></div><br>	
+			
+			<div class="clicado" proxTela="#menu" id="volta"><img src="img/voltar.png"></div>
+		</div>
+		<!--Tela Sobre-->
+		<div id="sobre" class="pg" style="text-align: center; background-image:url('img/fundo-jogos8.jpg');">
+			<br><br><br><br><br><br><br>
+			<p>Trabalho de Conclusão de Curso desenvolvido por alunos do curso Técnico em Desenvolvimento de Sistemas da Etec Rodrigues de Abreu</p>
+			<p>Turma: 1&#186 semestre de 2020 - Noite </p>
+			<p>Samira Hosana da Silva: Back-end</p>
+			<p>Stephanie Yukari Yonamine: Front-end</p>
+			<p>Isaque Reis Santos: Documentação</p><br>
+			<div class="clicado" proxTela="#menu" id="volta"><img src="img/voltar.png"></div>
+		</div>
+			<!--Tela Ranking-->
+			<div id="ranking" class="pg">
+				<div id="o">Ranking<br></div><br>
+				<ul id="lista">
+				</ul>
+				<div class="clicado" proxTela="#menu" id="volta"><img src="img/voltar.png"></div>
+			</div>
+
+			<div id="jogo" class="pg ">
+				<div class="a" style="background-color: rgb(7, 182, 226);">DESAFIO</div><br>
+				<div id="cartas">
+				<div id="c0" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c1" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c2" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c3" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c4" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c5" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c6" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c7" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c8" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c9" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c10" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<div id="c11" class="carta">
+					<div class="face atras" style="background-image: url(img/logodim.png);"></div>
+					<div class="face frente"></div>
+				</div>
+				<img src="img/estrelinhas.gif" id="imgcartasiguais"/>
+			
+			</div>
+			</div>
+					
+	</div>
+
+	<script src="https://www.gstatic.com/firebasejs/7.16.0/firebase-app.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/7.16.0/firebase-auth.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/7.16.0/firebase-database.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/7.16.0/firebase-storage.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/7.16.0/firebase-firestore.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/7.16.0/firebase-functions.js"></script>
+        <script type="text/javascript" src="cordova.js"></script>
+        <script type="text/javascript" src="js/index.js"></script>
+        <script type="text/javascript" src="js/sweet.js"></script>
+	</body>
+
+</html>
